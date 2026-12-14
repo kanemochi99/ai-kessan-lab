@@ -206,3 +206,56 @@ footer a { color: var(--teal); }
   color: var(--slate);
   margin-top: 6px;
 }
+.svg-chart-box {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 16px 12px;
+  margin: 20px 0 24px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+.svg-chart-box .svg-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.svg-chart-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.svg-chart-box figcaption {
+  font-size: 0.78rem;
+  color: var(--slate);
+  margin-top: 8px;
+  line-height: 1.5;
+  text-align: left;
+}
+.video-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--tint);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 16px 0 22px;
+  font-size: 0.9rem;
+}
+.video-callout a {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.video-callout a:hover {
+  opacity: 0.9;
+}
+
