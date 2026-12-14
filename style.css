@@ -879,3 +879,37 @@ main { overflow-wrap: anywhere; }
 .related-cta { text-align: left; }
 .x-follow-btn { display: inline-block; padding: 10px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 0.88rem; text-decoration: none; }
 .x-follow-btn:hover { background: var(--teal-dark); }
+
+/* Mobile polish pass: compact header/hero, calmer typography & cards */
+@media (max-width: 600px) {
+  .header-inner { gap: 8px; }
+  .brand-icon { width: 34px; height: 34px; }
+  .brand-title { font-size: 0.96rem; }
+  .brand-sub { font-size: 0.72rem; }
+  nav { gap: 10px; font-size: 0.82rem; }
+  .nav-cta { padding: 6px 12px; font-size: 0.78rem; }
+  .home-main { margin-top: 14px; padding-left: 14px; padding-right: 14px; }
+  .hero { padding: 20px 16px; gap: 16px; border-radius: 16px; }
+  .hero h1 { font-size: 1.4rem; line-height: 1.35; margin: 4px 0 8px; }
+  .hero-lead { font-size: 0.88rem; line-height: 1.65; margin-bottom: 14px; }
+  .hero-actions { gap: 8px; margin-bottom: 14px; }
+  .btn-primary, .btn-secondary { padding: 9px 14px; font-size: 0.84rem; }
+  .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; }
+  .hero-metric strong { font-size: 0.88rem; }
+  .hero-metric span { font-size: 0.7rem; line-height: 1.35; }
+  .featured-card { border-radius: 16px; }
+  .featured-body { padding: 16px; }
+  .featured-body h3 { font-size: 1.04rem; line-height: 1.45; }
+  .featured-body p { font-size: 0.86rem; line-height: 1.65; }
+  .visual-card { border-radius: 16px; }
+  .visual-body { padding: 14px 16px; }
+  .visual-body h3 { font-size: 0.98rem; line-height: 1.45; }
+  .visual-body p { font-size: 0.84rem; line-height: 1.6; }
+  .visual-footer { padding: 10px 16px; font-size: 0.8rem; }
+  h1 { font-size: 1.24rem; line-height: 1.4; }
+  h2 { font-size: 1.05rem; margin-top: 24px; }
+  main p, main li { font-size: 0.92rem; line-height: 1.75; }
+  .meta { font-size: 0.78rem; }
+  .chart-figure { margin: 16px 0; }
+  .chart-figure figcaption { font-size: 0.76rem; }
+}
