@@ -382,7 +382,8 @@ main {
 /* Featured Story Card */
 .featured-story {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 440px 1fr;
+  align-items: center;
   background: var(--card);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
@@ -398,20 +399,26 @@ main {
   box-shadow: var(--shadow-lg);
 }
 .featured-thumb {
-  background: #f1f5f9;
+  background: #eef7f5;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1200 / 630;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .featured-thumb img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+  border-radius: 10px;
   display: block;
   transition: transform 0.3s ease;
 }
 .featured-story:hover .featured-thumb img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 .featured-body {
   padding: 28px 32px;
@@ -805,7 +812,11 @@ footer a:hover { text-decoration: underline; }
     grid-template-columns: 1fr;
   }
   .featured-thumb {
-    max-height: 360px;
+    max-height: none;
+    padding: 0;
+  }
+  .featured-thumb img {
+    border-radius: 0;
   }
   .featured-body {
     padding: 20px;
