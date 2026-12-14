@@ -830,3 +830,28 @@ footer a:hover { text-decoration: underline; }
     gap: 16px;
   }
 }
+
+/* Readability pass */
+header { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+body { font-size: 16px; }
+td:first-child { min-width: 11em; }
+td, th { line-height: 1.55; }
+.table-wrap { -webkit-overflow-scrolling: touch; }
+@media (max-width: 600px) {
+  header { padding: 10px 14px; }
+  main { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; word-break: normal; overflow-wrap: anywhere; }
+  h2 { font-size: 1.12rem; }
+  main p, main li { font-size: 0.98rem; line-height: 1.8; }
+  table { font-size: 0.8rem; }
+  th, td { padding: 8px 8px; }
+  td:first-child { min-width: 7.5em; }
+  td.num, td:not(:first-child) { white-space: normal; }
+  .table-wrap { margin-left: -4px; margin-right: -4px; }
+}
+@media (max-width: 600px) {
+  th { white-space: normal; }
+  td:first-child { min-width: 5.5em; max-width: 7em; }
+  table { font-size: 0.76rem; }
+  th, td { padding: 7px 6px; }
+}
