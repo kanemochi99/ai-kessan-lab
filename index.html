@@ -4,62 +4,255 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI決算データラボ｜日米一次情報の定量比較</title>
-  <meta name="description" content="SEC・TDnet・企業公式IRの一次資料から、日米株の決算・KPI・キャッシュフローを自動集計＆相互検算して比較する定量データメディア。">
+  <meta name="description" content="SEC・TDnet・企業公式IRの一次資料から、日米株の決算・KPI・時価総額・PER・キャッシュフローを自動集計＆相互検算して図解・チャート・15秒動画で比較する定量メディア。">
+  <meta property="og:title" content="AI決算データラボ｜日米一次情報の定量比較">
+  <meta property="og:description" content="日米の一次決算・主要指数を、図解・独自チャート・15秒動画・算出式付きで横並び比較。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kanemochi99.github.io/ai-kessan-lab/">
+  <meta property="og:image" content="https://kanemochi99.github.io/ai-kessan-lab/assets/header.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="home-page">
   <header>
     <div class="header-inner">
-      <a class="brand" href="./index.html"><img class="brand-icon" src="./assets/icon.png" alt="AI決算データラボ"><div>AI決算データラボ<span>日米一次情報の定量比較</span></div></a>
-      <nav>
-        <a href="./index.html">比較記事一覧</a>
-        <a href="./about.html">運営方針・免責事項</a>
+      <a class="brand" href="./index.html">
+        <img class="brand-icon" src="./assets/icon.png" alt="AI決算データラボ">
+        <div>AI決算データラボ<span>日米一次情報の定量比較</span></div>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#articles" class="active">比較記事</a>
+        <a href="./video-nvda-vs-avgo-2026-12.html">15秒動画</a>
+        <a href="./about.html">運営方針・免責</a>
+        <a class="nav-x" href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">X @AI_shigoto_labs</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <span class="pill">AI 2体相互検算 × 公式一次資料</span>
-      <h1>日米の一次決算を、客観データと算出式で比較する定量ラボ</h1>
-      <p>SEC（10-Q/10-K/8-K）・TDnet・企業公式IRの一次資料のみを参照し、過去推移・ガイダンス差分・競合KPI横並びを整理しています。個別銘柄の売買推奨や目標株価の予想は一切行いません。</p>
+  <!-- 確定値マーケットスナップショット -->
+  <div class="ticker-bar" aria-label="主要指数の直近確定値（2026年12月11日終値）">
+    <div class="ticker-inner">
+      <span class="ticker-label">12/11 確定値</span>
+      <a class="ticker-item" href="./weekly-market-2026-12-14.html">
+        <span class="ticker-name">日経平均</span>
+        <span class="ticker-val">57,564円</span>
+        <span class="ticker-down">-3.97%</span>
+      </a>
+      <a class="ticker-item" href="./weekly-market-2026-12-14.html">
+        <span class="ticker-name">S&amp;P 500</span>
+        <span class="ticker-val">7,066.17</span>
+        <span class="ticker-down">-3.16%</span>
+      </a>
+      <a class="ticker-item" href="./weekly-market-2026-12-14.html">
+        <span class="ticker-name">NASDAQ</span>
+        <span class="ticker-val">23,587.96</span>
+        <span class="ticker-down">-2.48%</span>
+      </a>
+      <a class="ticker-item" href="./weekly-market-2026-12-14.html">
+        <span class="ticker-name">SOX</span>
+        <span class="ticker-down">-2.08%</span>
+      </a>
+      <a class="ticker-item" href="./weekly-market-2026-12-14.html">
+        <span class="ticker-name">ドル円</span>
+        <span class="ticker-val">161.38円</span>
+      </a>
+      <a class="ticker-item" href="./weekly-market-2026-12-14.html">
+        <span class="ticker-name">米10年債</span>
+        <span class="ticker-val">4.881%</span>
+        <span class="ticker-up">-14bp</span>
+      </a>
+    </div>
+  </div>
+
+  <main class="home-main">
+    <!-- ビジュアルヒーロー（15秒自動再生プレビュー付き） -->
+    <section class="home-hero">
+      <div>
+        <p class="hero-eyebrow">SEC · TDnet · 公式IR × AI 2体相互検算</p>
+        <h1>日米の一次決算を、<br>図解と算出式で読み解く。</h1>
+        <p class="hero-lead">英語のSEC提出書類や日本の決算短信から、売上・利益率・FCF・時価総額・PERを同一基準で定量比較。すべての記事に公式一次URLと独自チャートを収録しています。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#articles">最新の比較記事を見る ↓</a>
+          <a class="btn-secondary" href="./video-nvda-vs-avgo-2026-12.html">15秒動画版を見る →</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <strong>一次出典 100%</strong>
+            <span>SEC / 決算短信 / 公式IRのみ</span>
+          </div>
+          <div class="hero-metric">
+            <strong>AI 2体検算</strong>
+            <span>未丸め元数値から算出</span>
+          </div>
+          <div class="hero-metric">
+            <strong>投資助言 0%</strong>
+            <span>客観データ整理に特化</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-media-card" href="./nvda-vs-avgo-2026-12.html" aria-label="NVIDIA vs Broadcom 15秒動画プレビューと比較記事へ">
+        <div class="hero-video-wrap">
+          <video autoplay muted loop playsinline poster="./assets/nvda-vs-avgo-2026-12.png">
+            <source src="./assets/nvda-vs-avgo-2026-12.mp4" type="video/mp4">
+          </video>
+          <span class="media-badge">▶ 15秒モーション比較</span>
+        </div>
+        <div class="hero-media-caption">
+          <div>
+            <strong>NVIDIA vs Broadcom 一次決算</strong>
+            <span>売上3.3倍差・FCF率37.8% vs 37.7%</span>
+          </div>
+          <span class="hero-media-arrow">記事へ →</span>
+        </div>
+      </a>
     </section>
 
-    <h2>最新の一次データ比較・週次マーケット記事</h2>
-    <div class="card-grid">
-      <a class="article-card" href="./weekly-market-2026-12-14.html">
-        <div class="meta">2026-12-14｜週次マーケット総括｜主要指数・ドル円・公式日程</div>
-        <h3>FRB利上げ受け日米株が週間下落、ドル円161円台で今週は日銀会合＆Micron決算へ</h3>
-        <p>12/11終値基準の日経平均・TOPIX・S&amp;P 500・NASDAQ・ドル円・米10年債利回りの確定値と、12/14〜18の中銀会合・米指標・主要決算日程を整理。</p>
+    <!-- 今週の注目特集（週次マーケット総括） -->
+    <div class="section-head">
+      <h2>今週の注目レポート</h2>
+      <p class="section-sub">毎週月曜更新｜前週末の確定値と今週の中銀・経済指標・決算日程</p>
+    </div>
+
+    <a class="featured-story" href="./weekly-market-2026-12-14.html">
+      <div class="featured-thumb">
+        <img src="./assets/weekly-market-2026-12-14.png" alt="週次マーケット総括（2026年12月11日終値基準）図解">
+      </div>
+      <div class="featured-body">
+        <div class="card-kicker">
+          <span>週次マーケット総括</span>
+          <span class="card-date">2026-12-14</span>
+          <span class="tag-chip">6指数チャート付</span>
+        </div>
+        <h3>FRB 25bp利上げ受け日米株が週間下落、ドル円161円台で今週は日銀会合＆Micron決算へ</h3>
+        <p>12/9 FOMCの全会一致利上げ（4.00〜4.25%）を受けた先週の日米主要6指数・為替・米10年債利回りの確定値と、12/14〜18の日銀短観・米PPI・小売売上高・日銀決定会合・MU/ORCL決算の公式日程を1ページに整理。</p>
+        <div class="stat-strip">
+          <div class="stat-item"><span>日経平均</span><strong class="neg">-3.97%</strong></div>
+          <div class="stat-item"><span>S&amp;P 500</span><strong class="neg">-3.16%</strong></div>
+          <div class="stat-item"><span>ドル円</span><strong>161.38円</strong></div>
+          <div class="stat-item"><span>今週焦点</span><strong>12/17-18 日銀会合</strong></div>
+        </div>
+        <span class="read-more">詳細記事・6指数騰落チャートを見る →</span>
+      </div>
+    </a>
+
+    <!-- 比較記事ビジュアルグリッド -->
+    <div class="section-head" id="articles">
+      <h2>一次決算の定量比較アーカイブ</h2>
+      <div class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-selected="true">すべて (3)</button>
+        <button class="filter-btn" type="button" data-filter="us" aria-selected="false">米国株 (2)</button>
+        <button class="filter-btn" type="button" data-filter="jp" aria-selected="false">日本株 (1)</button>
+      </div>
+    </div>
+
+    <div class="visual-grid" id="article-grid">
+      <a class="visual-card" href="./nvda-vs-avgo-2026-12.html" data-category="us">
+        <div class="visual-thumb">
+          <img src="./assets/nvda-vs-avgo-2026-12.png" alt="NVIDIA vs Broadcom 一次決算比較図解" loading="lazy">
+        </div>
+        <div class="visual-body">
+          <div class="card-kicker">
+            <span>米国AI半導体</span>
+            <span class="card-date">2026-12-14</span>
+            <span class="tag-chip video">15秒動画付</span>
+          </div>
+          <h3>NVIDIA vs Broadcom：売上3.3倍差でもFCF率は37.8% vs 37.7%で互角</h3>
+          <p>NVDA Q3 FY27（11/17発表）とAVGO Q4 FY26（12/9発表）を横並び比較。四半期売上推移チャートと12/11終値基準の時価総額・実績PERを収録。</p>
+        </div>
+        <div class="visual-footer">
+          <span class="visual-kpi">実績PER <em>13.7倍 vs 37.7倍</em></span>
+          <span class="read-more">読む →</span>
+        </div>
       </a>
 
-      <a class="article-card" href="./nvda-vs-avgo-2026-12.html">
-        <div class="meta">2026-12-14｜米国AI半導体｜公式IR × 株価指標比較</div>
-        <h3>NVIDIA vs Broadcom：売上3.3倍差でもFCFマージンは37.8% vs 37.7%、実績PERは13.7倍 vs 37.7倍</h3>
-        <p>NVDA Q3 FY27（2026/11/17発表）とAVGO Q4 FY26（2026/12/9発表）を一次資料で横並び比較。12/11終値基準の時価総額・実績PERと次期ガイダンス注記を整理。</p>
+      <a class="visual-card" href="./us-cloud-big3-fcf-2026-q3.html" data-category="us">
+        <div class="visual-thumb">
+          <img src="./assets/us-cloud-big3-fcf-2026-q3.png" alt="米国クラウド3強 成長率とFCF比較図解" loading="lazy">
+        </div>
+        <div class="visual-body">
+          <div class="card-kicker">
+            <span>米国クラウド3強</span>
+            <span class="card-date">2026-12-14</span>
+            <span class="tag-chip">CFチャート付</span>
+          </div>
+          <h3>AWS vs Azure vs Google Cloud：急成長の裏で割れた単四半期FCFの明暗</h3>
+          <p>2026年7〜9月期（10月末発表）の3社公式IRから、クラウド成長率と営業CF・AI設備投資・FCF構造および12/11終値基準のPERを比較。</p>
+        </div>
+        <div class="visual-footer">
+          <span class="visual-kpi">単Q FCF黒字 <em>MSFTのみ +$18.6B</em></span>
+          <span class="read-more">読む →</span>
+        </div>
       </a>
 
-      <a class="article-card" href="./us-cloud-big3-fcf-2026-q3.html">
-        <div class="meta">2026-12-14｜米国クラウド3強｜SEC / 公式IR比較</div>
-        <h3>AWS vs Azure vs Google Cloud：クラウド急成長の裏で割れた「単四半期FCFの明暗」</h3>
-        <p>2026年7〜9月期（10月末発表）の3社公式資料から、クラウド売上成長率と全社営業CF・設備投資（CapEx）・FCFを横並び比較。</p>
-      </a>
-
-      <a class="article-card" href="./tel-vs-advantest-fy27-2q.html">
-        <div class="meta">2026-12-14｜日本半導体装置｜公式決算短信比較</div>
-        <h3>東京エレクトロン vs アドバンテスト：上期売上2倍差でも営業利益が肉薄する理由（利益率23.7pt差）</h3>
-        <p>2027年3月期第2四半期決算短信（10/28・10/30発表）を比較。会計基準の差異、アドバンテストの2連続上方修正、TELの株式分割・配当方針を整理。</p>
+      <a class="visual-card" href="./tel-vs-advantest-fy27-2q.html" data-category="jp">
+        <div class="visual-thumb">
+          <img src="./assets/tel-vs-advantest-fy27-2q.png" alt="東京エレクトロン vs アドバンテスト 決算短信比較図解" loading="lazy">
+        </div>
+        <div class="visual-body">
+          <div class="card-kicker">
+            <span>日本半導体装置</span>
+            <span class="card-date">2026-12-14</span>
+            <span class="tag-chip">修正推移付</span>
+          </div>
+          <h3>東エレク vs アドバンテスト：売上2倍差でも営業利益が肉薄する理由</h3>
+          <p>2027年3月期2Q決算短信（10/28・30発表）を比較。営業利益率23.7pt差、2連続上方修正推移チャート、12/11終値基準の時価総額・会社予想PERを整理。</p>
+        </div>
+        <div class="visual-footer">
+          <span class="visual-kpi">会社予想PER <em>20.2倍 vs 24.8倍</em></span>
+          <span class="read-more">読む →</span>
+        </div>
       </a>
     </div>
 
+    <!-- ブランド＆検算ポリシーバナー -->
+    <section class="brand-banner" aria-label="AI決算データラボのデータ検算方針">
+      <img class="brand-banner-img" src="./assets/header.png" alt="AI決算データラボ 公式ビジュアル" loading="lazy">
+      <div class="brand-banner-copy">
+        <h2>なぜ「一次資料 × 2体相互検算」なのか</h2>
+        <p>SNS上の速報要約や二次記事に頼らず、SEC・TDnet・企業公式IRの原文数値から毎回ゼロベースで検算し、図解・チャート・算出式をセットで公開しています。</p>
+        <ul class="check-list">
+          <li>発表値と独自算出値（PER・利回り・差分）を明確に区別</li>
+          <li>一次出典URLが確認できない数字は表現を弱めず不採用</li>
+          <li>売買推奨・目標株価・将来の相場予測は一切行いません</li>
+        </ul>
+        <a class="read-more" href="./about.html">運営方針・免責事項・検算ルールを読む →</a>
+      </div>
+    </section>
+
     <div class="notice">
-      <strong>免責事項（投資助言なし）</strong>：当サイトのコンテンツは公開されている公式一次資料（SEC・TDnet・企業公式IR等）に基づく客観的な事実データ整理のみを目的としています。特定銘柄の売買推奨・投資助言・将来の株価予測は行いません。投資判断はご自身の責任で行ってください。
+      <strong>免責事項（投資助言なし）</strong>：当サイトのコンテンツは公開されている公式一次資料（SEC・TDnet・企業公式IR・取引所確定値等）に基づく客観的な事実データ整理のみを目的としています。特定銘柄の売買推奨・投資助言・将来の株価予測は行いません。投資判断はご自身の責任で行ってください。
     </div>
   </main>
 
   <footer>
-    <p>&copy; 2026 AI決算データラボ｜<a href="./about.html">運営方針・免責事項・プライバシーポリシー</a></p>
+    <p>&copy; 2026 AI決算データラボ｜<a href="./about.html">運営方針・免責事項・プライバシーポリシー</a>｜<a href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">X (@AI_shigoto_labs)</a></p>
   </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('#article-grid .visual-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            var show = target === 'all' || cat === target;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
