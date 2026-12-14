@@ -1,25 +1,25 @@
 {
  "tel-adv": {
-  "fetched_jst": "2026-12-14T10:07+09:00",
+  "fetched_jst": "2026-12-14T11:54+09:00",
   "rows": [
    {
     "name": "東京エレクトロン",
     "symbol": "8035.T",
-    "price": 7771.0,
-    "market_cap": 18185411840715.0,
-    "per": 20.36
+    "price": 7795.0,
+    "market_cap": 18241575768675.0,
+    "per": 20.42
    },
    {
     "name": "アドバンテスト",
     "symbol": "6857.T",
-    "price": 26435.0,
-    "market_cap": 19350420000000.0,
-    "per": 25.74
+    "price": 26570.0,
+    "market_cap": 19449240000000.0,
+    "per": 25.87
    }
   ]
  },
  "nvda-avgo": {
-  "fetched_jst": "2026-12-14T10:07+09:00",
+  "fetched_jst": "2026-12-14T11:54+09:00",
   "rows": [
    {
     "name": "NVIDIA",
@@ -34,6 +34,65 @@
     "price": 350.8,
     "market_cap": 1673316000000.0,
     "per": 37.68
+   }
+  ]
+ },
+ "kioxia-285a": {
+  "fetched_jst": "2026-12-14T11:54+09:00",
+  "rows": [
+   {
+    "name": "キオクシアHD（285A）",
+    "symbol": "285A.T",
+    "price": 8696.0,
+    "market_cap": 14323803555312.0,
+    "per": 3.95
+   }
+  ]
+ },
+ "ticker": {
+  "fetched_jst": "2026-12-14T11:54+09:00",
+  "indices": [
+   {
+    "name": "日経平均",
+    "symbol": "^N225",
+    "price": 58771.65,
+    "change": 2.1,
+    "time_jst": "2026-12-14T11:35+09:00"
+   },
+   {
+    "name": "S&P 500",
+    "symbol": "^GSPC",
+    "price": 7066.17,
+    "change": 0.28,
+    "time_jst": "2026-12-12T06:39+09:00"
+   },
+   {
+    "name": "NASDAQ",
+    "symbol": "^IXIC",
+    "price": 23587.96,
+    "change": 1.09,
+    "time_jst": "2026-12-12T07:15+09:00"
+   },
+   {
+    "name": "SOX",
+    "symbol": "^SOX",
+    "price": 9167.838,
+    "change": 4.24,
+    "time_jst": "2026-12-12T07:15+09:00"
+   },
+   {
+    "name": "ドル円",
+    "symbol": "JPY=X",
+    "price": 161.378,
+    "change": null,
+    "time_jst": "2026-12-14T11:54+09:00"
+   },
+   {
+    "name": "米10年債",
+    "symbol": "^TNX",
+    "price": 4.883,
+    "change": -4.6,
+    "time_jst": "2026-12-12T04:59+09:00"
    }
   ]
  }
