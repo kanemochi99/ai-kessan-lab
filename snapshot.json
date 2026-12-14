@@ -1,25 +1,25 @@
 {
  "tel-adv": {
-  "fetched_jst": "2026-12-14T15:19+09:00",
+  "fetched_jst": "2026-12-14T16:01+09:00",
   "rows": [
    {
     "name": "東京エレクトロン",
     "symbol": "8035.T",
-    "price": 7839.0,
-    "market_cap": 18344542969935.0,
-    "per": 20.54
+    "price": 7821.0,
+    "market_cap": 18302420023965.0,
+    "per": 20.49
    },
    {
     "name": "アドバンテスト",
     "symbol": "6857.T",
-    "price": 26535.0,
-    "market_cap": 19423620000000.0,
-    "per": 25.84
+    "price": 26585.0,
+    "market_cap": 19460220000000.0,
+    "per": 25.88
    }
   ]
  },
  "nvda-avgo": {
-  "fetched_jst": "2026-12-14T15:19+09:00",
+  "fetched_jst": "2026-12-14T16:01+09:00",
   "rows": [
    {
     "name": "NVIDIA",
@@ -38,38 +38,57 @@
   ]
  },
  "kioxia-285a": {
-  "fetched_jst": "2026-12-14T15:19+09:00",
+  "fetched_jst": "2026-12-14T16:01+09:00",
   "rows": [
    {
     "name": "キオクシアHD（285A）",
     "symbol": "285A.T",
-    "price": 8789.0,
-    "market_cap": 14476990506858.0,
-    "per": 3.99
+    "price": 8820.0,
+    "market_cap": 14528052824040.0,
+    "per": 4.01
    }
   ]
  },
  "sony-6758": {
-  "fetched_jst": "2026-12-14T15:19+09:00",
+  "fetched_jst": "2026-12-14T16:01+09:00",
   "rows": [
    {
     "name": "ソニーグループ（6758）",
     "symbol": "6758.T",
-    "price": 4156.0,
-    "market_cap": 24270399859632.0,
-    "per": 18.25
+    "price": 4178.0,
+    "market_cap": 24398876471016.0,
+    "per": 18.34
+   }
+  ]
+ },
+ "lly-nvo": {
+  "fetched_jst": "2026-12-14T16:01+09:00",
+  "rows": [
+   {
+    "name": "Eli Lilly（LLY）",
+    "symbol": "LLY",
+    "price": 1374.86,
+    "market_cap": 1228353543540.0,
+    "per": 38.73
+   },
+   {
+    "name": "Novo Nordisk（NVO）",
+    "symbol": "NVO",
+    "price": 40.67,
+    "market_cap": 180424321000.0,
+    "per": 11.39
    }
   ]
  },
  "ticker": {
-  "fetched_jst": "2026-12-14T15:19+09:00",
+  "fetched_jst": "2026-12-14T16:01+09:00",
   "indices": [
    {
     "name": "日経平均",
     "symbol": "^N225",
-    "price": 58640.23,
-    "change": 1.87,
-    "time_jst": "2026-12-14T15:04+09:00"
+    "price": 58683.56,
+    "change": 1.94,
+    "time_jst": "2026-12-14T15:45+09:00"
    },
    {
     "name": "S&P 500",
@@ -95,9 +114,9 @@
    {
     "name": "ドル円",
     "symbol": "JPY=X",
-    "price": 161.567,
+    "price": 161.591,
     "change": null,
-    "time_jst": "2026-12-14T15:19+09:00"
+    "time_jst": "2026-12-14T16:01+09:00"
    },
    {
     "name": "米10年債",
