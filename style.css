@@ -408,17 +408,13 @@ main {
   position: relative;
   overflow: hidden;
   aspect-ratio: 1200 / 630;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 .featured-thumb img {
   width: 100%;
-  height: auto;
+  height: 100%;
   aspect-ratio: 1200 / 630;
-  object-fit: contain;
-  border-radius: 10px;
+  object-fit: cover;
   display: block;
   transition: transform 0.3s ease;
 }
@@ -593,39 +589,42 @@ main {
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: grid;
-  grid-template-columns: 380px 1fr;
-  align-items: center;
+  grid-template-columns: 480px 1fr;
+  align-items: stretch;
 }
 .brand-banner-img {
   width: 100%;
-  max-width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
-  background: #f6fffd;
+  background: #f3fdfb;
   border-right: 1px solid var(--hairline);
-  padding: 12px;
 }
 .brand-banner-copy {
-  padding: 22px 28px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .brand-banner-copy h2 {
-  margin: 0 0 10px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.08rem;
   border-left: none;
   padding-left: 0;
 }
 .brand-banner-copy p {
-  margin: 0 0 14px;
-  font-size: 0.88rem;
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  line-height: 1.5;
   color: var(--slate);
 }
 .check-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   display: grid;
-  gap: 6px;
-  font-size: 0.84rem;
+  gap: 4px;
+  font-size: 0.82rem;
   color: var(--navy-soft);
   font-weight: 600;
 }
