@@ -1,0 +1,40 @@
+{
+ "tel-adv": {
+  "fetched_jst": "2026-12-14T10:07+09:00",
+  "rows": [
+   {
+    "name": "東京エレクトロン",
+    "symbol": "8035.T",
+    "price": 7771.0,
+    "market_cap": 18185411840715.0,
+    "per": 20.36
+   },
+   {
+    "name": "アドバンテスト",
+    "symbol": "6857.T",
+    "price": 26435.0,
+    "market_cap": 19350420000000.0,
+    "per": 25.74
+   }
+  ]
+ },
+ "nvda-avgo": {
+  "fetched_jst": "2026-12-14T10:07+09:00",
+  "rows": [
+   {
+    "name": "NVIDIA",
+    "symbol": "NVDA",
+    "price": 127.53,
+    "market_cap": 3068754390000.0,
+    "per": 13.7
+   },
+   {
+    "name": "Broadcom",
+    "symbol": "AVGO",
+    "price": 350.8,
+    "market_cap": 1673316000000.0,
+    "per": 37.68
+   }
+  ]
+ }
+}
