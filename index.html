@@ -92,7 +92,7 @@
         <p class="hero-lead">英語のSEC提出書類や日本の決算短信から、売上・利益率・FCF・時価総額・PERを同一基準で定量比較。すべての記事に公式一次URLと独自チャートを収録しています。</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#articles">最新の比較記事を見る ↓</a>
-          <a class="btn-secondary" href="./video-nvda-vs-avgo-2026-12.html">15秒動画版を見る →</a>
+          <a class="btn-secondary" href="./videos.html">15秒動画一覧を見る (10本) →</a>
         </div>
         <div class="hero-metrics">
           <div class="hero-metric">
@@ -438,7 +438,7 @@
           });
           cards.forEach(function (card) {
             var cat = card.getAttribute('data-category');
-            var hasVideo = card.textContent.indexOf('15秒動画付') !== -1;
+            var hasVideo = card.textContent.indexOf('動画付') !== -1;
             var show = target === 'all' || (target === 'video' ? hasVideo : cat === target);
             card.classList.toggle('is-hidden', !show);
           });
