@@ -26,7 +26,7 @@
       </a>
       <nav aria-label="メインナビゲーション">
         <a href="#articles" class="active">比較記事</a>
-        <a href="./video-nvda-vs-avgo-2026-12.html">15秒動画</a>
+        <a href="./videos.html">15秒動画 (10本)</a>
         <a href="./about.html">運営方針・免責</a>
         <a class="nav-x" href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">X @AI_shigoto_labs</a>
       </nav>
@@ -36,7 +36,7 @@
   <!-- 確定値マーケットスナップショット -->
   <div class="ticker-bar" aria-label="主要指数の直近確定値（2026年12月11日終値）">
     <div class="ticker-inner"><!--TICKER-->
-      <span class="ticker-label">12/14 16:52 JST</span>
+      <span class="ticker-label">12/14 16:50 JST</span>
       <a class="ticker-item" href="./weekly-market-2026-12-14.html">
         <span class="ticker-name">日経平均</span>
         <span class="ticker-val">58,684円</span>
@@ -69,7 +69,7 @@
       </a>
       <a class="ticker-item" href="./weekly-market-2026-12-14.html">
         <span class="ticker-name">ドル円</span>
-        <span class="ticker-val">161.62円</span>
+        <span class="ticker-val">161.66円</span>
       </a>
       <a class="ticker-item" href="./weekly-market-2026-12-14.html">
         <span class="ticker-name">米10年債</span>
@@ -110,21 +110,25 @@
         </div>
       </div>
 
-      <a class="hero-media-card" href="./nvda-vs-avgo-2026-12.html" aria-label="NVIDIA vs Broadcom 15秒動画プレビューと比較記事へ">
-        <div class="hero-video-wrap">
-          <video autoplay muted loop playsinline poster="./assets/nvda-vs-avgo-2026-12.png?v=20261214d">
-            <source src="./assets/nvda-vs-avgo-2026-12.mp4" type="video/mp4">
+      <div class="hero-media-card" id="hero-video-card">
+        <a class="hero-video-wrap" id="hero-video-link" href="./ai-model-companies-anthropic-meta-alphabet-2026.html" aria-label="15秒動画プレビューと比較記事へ">
+          <video id="hero-video-el" autoplay muted loop playsinline poster="./assets/cover-ai-model-companies-anthropic-meta-alphabet-2026.png">
+            <source id="hero-video-src" src="./assets/ai-model-companies-anthropic-meta-alphabet-2026.mp4" type="video/mp4">
           </video>
-          <span class="media-badge">▶ 15秒モーション比較</span>
-        </div>
+          <span class="media-badge" id="hero-video-badge">▶ 15秒動画 1 / 10</span>
+        </a>
         <div class="hero-media-caption">
-          <div>
-            <strong>NVIDIA vs Broadcom 一次決算</strong>
-            <span>売上3.3倍差・FCF率37.8% vs 37.7%</span>
+          <a id="hero-video-caption-link" href="./ai-model-companies-anthropic-meta-alphabet-2026.html" style="text-decoration:none;color:inherit;flex:1;min-width:0;">
+            <strong id="hero-video-title">AIモデル提供企業比較</strong>
+            <span id="hero-video-sub">Anthropic vs メガテック3社（PER 14.1倍〜）</span>
+          </a>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button type="button" id="hero-vid-prev" aria-label="前の動画" style="border:1px solid var(--hairline);background:#f8fafc;color:var(--ink);border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700;">‹</button>
+            <button type="button" id="hero-vid-next" aria-label="次の動画" style="border:1px solid var(--hairline);background:#f8fafc;color:var(--ink);border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700;">›</button>
+            <a class="hero-media-arrow" href="./videos.html" style="text-decoration:none;">一覧 →</a>
           </div>
-          <span class="hero-media-arrow">記事へ →</span>
         </div>
-      </a>
+      </div>
     </section>
 
     <!-- 今週の注目特集（週次マーケット総括） -->
@@ -160,8 +164,9 @@
       <h2>一次決算の定量比較アーカイブ</h2>
       <div class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み">
         <button class="filter-btn is-active" type="button" data-filter="all" aria-selected="true">すべて (12)</button>
-        <button class="filter-btn" type="button" data-filter="us" aria-selected="false">米国・欧米株 (3)</button>
-        <button class="filter-btn" type="button" data-filter="jp" aria-selected="false">日本・グローバル (6)</button>
+        <button class="filter-btn" type="button" data-filter="video" aria-selected="false">15秒動画付 (10)</button>
+        <button class="filter-btn" type="button" data-filter="us" aria-selected="false">米国・欧米株</button>
+        <button class="filter-btn" type="button" data-filter="jp" aria-selected="false">日本・グローバル</button>
       </div>
     </div>
 
@@ -433,11 +438,52 @@
           });
           cards.forEach(function (card) {
             var cat = card.getAttribute('data-category');
-            var show = target === 'all' || cat === target;
+            var hasVideo = card.textContent.indexOf('15秒動画付') !== -1;
+            var show = target === 'all' || (target === 'video' ? hasVideo : cat === target);
             card.classList.toggle('is-hidden', !show);
           });
         });
       });
+
+      var HERO_VIDEOS = [
+        { href: './ai-model-companies-anthropic-meta-alphabet-2026.html', mp4: './assets/ai-model-companies-anthropic-meta-alphabet-2026.mp4', poster: './assets/cover-ai-model-companies-anthropic-meta-alphabet-2026.png', title: 'AIモデル提供企業比較', sub: 'Anthropic vs メガテック3社（PER 14.1倍〜）' },
+        { href: './us-ai-stocks-2026-ytd-winners-laggards.html', mp4: './assets/us-ai-stocks-2026-ytd-winners-laggards.mp4', poster: './assets/cover-us-ai-stocks-2026-ytd-winners-laggards.png', title: '2026年 米国AI株の明暗', sub: 'MU +165% vs NOW -51%（確定終値）' },
+        { href: './tesla-spacex-merger-collapse-2026.html', mp4: './assets/tesla-spacex-merger-collapse-2026.mp4', poster: './assets/cover-tesla-spacex-merger-collapse-2026.png', title: 'テスラ × SpaceX 事実整理', sub: '12/7合併協議終了8-KとSI事業の実態' },
+        { href: './global-auto-toyota-vw-tsla-byd-2026.html', mp4: './assets/global-auto-toyota-vw-tsla-byd-2026.mp4', poster: './assets/cover-global-auto-toyota-vw-tsla-byd-2026.png?v=20261214j', title: '世界の自動車株4社比較', sub: '営業利益率8.1%トヨタ vs 時価総額$1.13Tテスラ' },
+        { href: './glp1-pharma-lly-vs-nvo-2026-q3.html', mp4: './assets/glp1-pharma-lly-vs-nvo-2026-q3.mp4', poster: './assets/cover-glp1-pharma-lly-vs-nvo-2026-q3.png?v=20261214j', title: '製薬GLP-1：リリー vs ノボ', sub: '時価総額6.8倍差と経口薬の現在地' },
+        { href: './jt-2914-russia-impact-2026.html', mp4: './assets/jt-2914-russia-impact-2026.mp4', poster: './assets/cover-jt-2914-russia-impact-2026.png?v=20261214i', title: 'JT（2914）ロシア除外影響', sub: '1.38兆円非現金損失と本業利益・配当204円' },
+        { href: './sony-6758-fy27-2q-sectors.html', mp4: './assets/sony-6758-fy27-2q-sectors.mp4', poster: './assets/cover-sony-6758-fy27-2q-sectors.png?v=20261214i', title: 'ソニーG（6758）5セクター比較', sub: '上期営利1兆円超・通期1.87兆円見通し' },
+        { href: './kioxia-285a-fy27-2q.html', mp4: './assets/kioxia-285a-fy27-2q.mp4', poster: './assets/cover-kioxia-285a-fy27-2q.png?v=20261214h', title: 'キオクシアHD（285A）2Q決算', sub: '営利率80.4%・上限2.2兆円自社株買い' },
+        { href: './tel-vs-advantest-fy27-2q.html', mp4: './assets/tel-vs-advantest-fy27-2q.mp4', poster: './assets/cover-tel-vs-advantest-fy27-2q.png?v=20261214h', title: '東エレク vs アドバンテスト', sub: '売上2倍差で時価総額逆転の2要因' },
+        { href: './nvda-vs-avgo-2026-12.html', mp4: './assets/nvda-vs-avgo-2026-12.mp4', poster: './assets/cover-nvda-vs-avgo-2026-12.png?v=20261214h', title: 'NVIDIA vs Broadcom 一次決算', sub: '売上3.3倍差・FCF率37.8% vs 37.7%' }
+      ];
+      var idx = 0;
+      var vEl = document.getElementById('hero-video-el');
+      var sEl = document.getElementById('hero-video-src');
+      var lEl = document.getElementById('hero-video-link');
+      var cEl = document.getElementById('hero-video-caption-link');
+      var bEl = document.getElementById('hero-video-badge');
+      var tEl = document.getElementById('hero-video-title');
+      var subEl = document.getElementById('hero-video-sub');
+      function setHeroVideo(i) {
+        idx = (i + HERO_VIDEOS.length) % HERO_VIDEOS.length;
+        var item = HERO_VIDEOS[idx];
+        vEl.poster = item.poster;
+        sEl.src = item.mp4;
+        vEl.load();
+        vEl.play().catch(function () {});
+        lEl.href = item.href;
+        cEl.href = item.href;
+        bEl.textContent = '▶ 15秒動画 ' + (idx + 1) + ' / ' + HERO_VIDEOS.length;
+        tEl.textContent = item.title;
+        subEl.textContent = item.sub;
+      }
+      var prevBtn = document.getElementById('hero-vid-prev');
+      var nextBtn = document.getElementById('hero-vid-next');
+      if (prevBtn && nextBtn && vEl) {
+        prevBtn.addEventListener('click', function () { setHeroVideo(idx - 1); });
+        nextBtn.addEventListener('click', function () { setHeroVideo(idx + 1); });
+      }
     })();
   </script>
 </body>
