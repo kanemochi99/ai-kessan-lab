@@ -862,3 +862,15 @@ td, th { line-height: 1.55; }
 
 .snapshot { margin: 28px 0; padding: 16px 18px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; }
 .snapshot h3 { margin: 0 0 6px; font-size: 1.02rem; }
+
+/* Mobile charts: keep SVG text legible by scrolling horizontally */
+.svg-chart-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 700px) {
+  .svg-chart-box svg { min-width: 640px; }
+  .svg-chart-box .svg-title::after { content: "（横にスクロールできます →）"; font-weight: 500; font-size: 0.78rem; color: var(--muted); display: block; }
+  .svg-chart-box { padding: 14px 12px 12px; }
+  .svg-chart-box figcaption { position: sticky; left: 0; max-width: calc(100vw - 80px); }
+  .notice, .sources { font-size: 0.86rem; }
+}
+/* long URLs / words never push the page wider */
+main { overflow-wrap: anywhere; }
