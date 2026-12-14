@@ -855,3 +855,7 @@ td, th { line-height: 1.55; }
   table { font-size: 0.76rem; }
   th, td { padding: 7px 6px; }
 }
+
+/* Brand banner: show full header image without cropping */
+.brand-banner { grid-template-columns: 1fr; }
+.brand-banner-img { height: auto; min-height: 0; aspect-ratio: 3 / 1; object-fit: contain; background: #f6fffd; }
