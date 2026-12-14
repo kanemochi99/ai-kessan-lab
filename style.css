@@ -586,13 +586,15 @@ main {
 
 /* Brand Showcase Band */
 .brand-banner {
-  margin-top: 44px;
+  margin-top: 40px;
   background: var(--card);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  display: block;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  align-items: center;
 }
 .brand-banner-img {
   width: 100%;
@@ -600,10 +602,11 @@ main {
   height: auto;
   display: block;
   background: #f6fffd;
-  border-bottom: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+  padding: 12px;
 }
 .brand-banner-copy {
-  padding: 26px 30px;
+  padding: 22px 28px;
 }
 .brand-banner-copy h2 {
   margin: 0 0 10px;
@@ -831,6 +834,12 @@ footer a:hover { text-decoration: underline; }
   }
   .brand-banner {
     grid-template-columns: 1fr;
+  }
+  .brand-banner-img {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    max-height: 160px;
+    object-fit: contain;
   }
 }
 
