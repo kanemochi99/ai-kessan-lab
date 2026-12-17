@@ -665,6 +665,12 @@ h2 {
   padding-left: 12px;
   margin-top: 32px;
 }
+main h3 {
+  margin: 1.5em 0 0.45em;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--navy);
+}
 .meta {
   font-size: 0.82rem;
   color: var(--slate);
@@ -865,6 +871,7 @@ td, th { line-height: 1.55; }
   main { padding-left: 16px; padding-right: 16px; }
   h1 { font-size: 1.35rem; line-height: 1.4; word-break: normal; overflow-wrap: anywhere; }
   h2 { font-size: 1.12rem; }
+  main h3 { font-size: 1.02rem; }
   main p, main li { font-size: 0.98rem; line-height: 1.8; }
   table { font-size: 0.8rem; }
   th, td { padding: 8px 8px; }
