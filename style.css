@@ -575,6 +575,7 @@ main {
 .visual-kpi em {
   font-style: normal;
   color: var(--teal-dark);
+  margin-left: 0.35em;
 }
 .visual-kpi em.neg {
   color: var(--red);
@@ -960,6 +961,8 @@ main { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .article-cover { margin: 14px 0 18px; }
   .article-cover img { border-radius: 12px; }
+  .calendar-figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .calendar-figure img { width: 980px; max-width: none; }
 }
 
 /* Featured card: show full 16:9 cover without left/right crop */
