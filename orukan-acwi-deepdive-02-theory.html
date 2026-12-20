@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>【オルカン深掘り②】そもそもなぜ時価総額加重平均なのか──CAPM・平均の算術・分散の数学と限界 | AI決算データラボ</title>
+  <meta name="description" content="全世界株式（MSCI ACWI）が時価総額加重平均を採用する根本的な理論背景を、Sharpe(1991)平均の算術・CAPM・マクロ一貫性・分散効果の数式・MSCI公式の回転率データ（3.40% vs 36.77%）・SPIVA実績、そして理論の限界（Roll・Fama-French・Pedersen）まで整理。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【オルカン深掘り②】そもそもなぜ時価総額加重平均なのか──CAPM・平均の算術・分散の数学と限界 | AI決算データラボ">
+  <meta property="og:description" content="全世界株式（MSCI ACWI）が時価総額加重平均を採用する根本的な理論背景を、Sharpe(1991)平均の算術・CAPM・マクロ一貫性・分散効果の数式・MSCI公式の回転率データ（3.40% vs 36.77%）・SPIVA実績、そして理論の限界（Roll・Fama-French・Pedersen）まで整理。">
+  <meta property="og:url" content="https://kanemochi99.github.io/ai-kessan-lab/orukan-acwi-deepdive-02-theory.html">
+  <meta property="og:image" content="https://kanemochi99.github.io/ai-kessan-lab/assets/cover-orukan-acwi-deepdive-02-theory.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@AI_shigoto_labs">
+  <link rel="stylesheet" href="./style.css?v=20261214c">
+  <style>
+    .formula-box {
+      margin: 16px 0;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 10px;
+      font-family: Inter, 'Noto Sans JP', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+    .formula-box code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+    .theory-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .theory-card .t-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0d9488;
+      letter-spacing: 0.04em;
+    }
+    .theory-card h3 {
+      margin: 4px 0 8px;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .theory-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-icon" src="./assets/icon.png" alt="AI決算データラボ">
+        <div>
+          <span class="brand-title">AI決算データラボ</span>
+          <span class="brand-sub">日米一次情報の定量比較</span>
+        </div>
+      </a>
+      <nav>
+        <a href="./index.html">比較記事一覧</a>
+        <a href="./about.html">運営方針・免責事項</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">初心者・NISA連載②｜オルカン深掘り（理論編）</span>
+    <h1>【オルカン深掘り②】そもそもなぜ時価総額加重平均なのか──CAPM・平均の算術・分散の数学と限界</h1>
+    <div class="meta">公開日：2026-12-20 ｜ 対象資料：Sharpe(1991)・Markowitz(1952)・MSCI公式（2026/11/30基準）・SPIVA Mid-Year 2026</div>
+    <p>第1回では、オルカン（MSCI ACWI）の中身が「米国64.63%・情報技術31.18%」と一見偏っている実態をデータで確認しました。では、なぜ世界中の指数提供会社や年金基金は、均等配分やGDP比率ではなく<strong>「時価総額加重平均」</strong>を標準（基準）に置くのでしょうか。答えは好みや流行ではなく、<strong>①平均の算術、②CAPMの均衡解、③マクロ一貫性と回転率の低さ、④右に歪んだ株式リターン分布の捕捉</strong>という金融工学・経済学の4つの柱にあります。本稿では、理論の根拠から限界・反論までを中立的に整理します。</p>
+
+    <figure class="chart-figure">
+      <img src="./assets/cover-orukan-acwi-deepdive-02-theory.png" alt="オルカン深掘り② なぜ時価総額加重か サマリー図解">
+      <figcaption>図解：オルカン深掘り② なぜ時価総額加重か</figcaption>
+    </figure>
+
+    <h2>1. なぜ「時価総額加重平均」なのか──4つの理論的柱</h2>
+    <div class="theory-grid">
+      <div class="theory-card">
+        <div class="t-num">PILLAR 01｜算術</div>
+        <h3>平均の算術（Sharpe, 1991）</h3>
+        <p>コスト控除前、市場全体のアクティブ運用を合算すると、残る市場平均（＝全株式の時価総額加重ポートフォリオ）と完全に一致します。調査・売買コストを差し引いた後は、アクティブ1ドルあたりの平均リターンは必ずパッシブを下回ります。</p>
+      </div>
+      <div class="theory-card">
+        <div class="t-num">PILLAR 02｜均衡</div>
+        <h3>CAPMと市場ポートフォリオ</h3>
+        <p>Markowitz（1952）の平均・分散モデルに無リスク資産を導入したCAPM（Sharpe, 1964）では、リスク1単位あたりの期待超過リターン（シャープレシオ）を最大化する接点ポートフォリオは、均衡下で全資産の時価総額比率と一致します。</p>
+      </div>
+      <div class="theory-card">
+        <div class="t-num">PILLAR 03｜整合性</div>
+        <h3>マクロ一貫性と自己リバランス</h3>
+        <p>「世界の投資家全員が同時に保有できる」のは時価総額加重だけです。全員が均等加重やバリュー加重を持つことは株式の総供給量と矛盾します。株価変動で比率が自動追従するため、理論上の売買回転率は極小化されます。</p>
+      </div>
+      <div class="theory-card">
+        <div class="t-num">PILLAR 04｜情報集約</div>
+        <h3>集合知と右裾（勝者）の捕捉</h3>
+        <p>時価総額には市場参加者全員の将来キャッシュフロー予想が集約されています。また株式リターンは極端に右へ歪むため（Bessembinder, 2018）、市場丸ごと比率どおり保有することで一握りの超大化銘柄を逃しにくくなります。</p>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <strong>Sharpe（1991）「平均の算術」の恒等式（確率論や相場予想を使わない純粋な四則演算）</strong><br>
+      市場全体のリターン：<code>R_market = w_passive × R_passive + w_active × R_active</code><br>
+      パッシブ全員が時価総額比率で保有するため、コスト控除前は <code>R_passive = R_market</code>。したがって <code>R_active = R_market</code> が必然的に成立します。<br>
+      現実の費用（<code>C_active &gt; C_passive</code>）を引くと、<strong><code>R_active − C_active &lt; R_passive − C_passive</code></strong> となります（※全アクティブ投資家のドル加重平均に関する恒等式。個別の勝者が存在すること自体は否定しません）。
+    </div>
+
+    <h2>2. 効率的フロンティアと資本市場線（CML）</h2>
+    <p>ノーベル賞理論であるMarkowitz（1952）の現代ポートフォリオ理論では、同じリスクなら最も期待リターンが高く、同じ期待リターンなら最もリスクが低い組み合わせを結んだ曲線を「効率的フロンティア」と呼びます。ここに無リスク資産（国債等）を加えると、接点ポートフォリオ <strong>M</strong> を通る直線（資本市場線：CML）上の任意の点を選ぶことで、投資家のリスク許容度に応じた効率的な配分が得られます。</p>
+    <figure class="svg-chart-box">
+      <p class="svg-title">なぜ「市場ポートフォリオ M」が接点になるのか（概念図）</p>
+      <svg viewBox="0 0 680 305" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto;font-family:Inter,'Noto Sans JP',sans-serif;"><rect width="680" height="305" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="340" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">効率的フロンティアと資本市場線（CML）：概念モデル</text><line x1="176.9" y1="44" x2="176.9" y2="252" stroke="#e2e8f0" stroke-width="1"/><text x="176.9" y="269" text-anchor="middle" font-size="10.5" fill="#64748b">5%</text><line x1="275.9" y1="44" x2="275.9" y2="252" stroke="#e2e8f0" stroke-width="1"/><text x="275.9" y="269" text-anchor="middle" font-size="10.5" fill="#64748b">10%</text><line x1="374.8" y1="44" x2="374.8" y2="252" stroke="#e2e8f0" stroke-width="1"/><text x="374.8" y="269" text-anchor="middle" font-size="10.5" fill="#64748b">15%</text><line x1="473.7" y1="44" x2="473.7" y2="252" stroke="#e2e8f0" stroke-width="1"/><text x="473.7" y="269" text-anchor="middle" font-size="10.5" fill="#64748b">20%</text><line x1="572.6" y1="44" x2="572.6" y2="252" stroke="#e2e8f0" stroke-width="1"/><text x="572.6" y="269" text-anchor="middle" font-size="10.5" fill="#64748b">25%</text><line x1="78" y1="212.4" x2="632" y2="212.4" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="216.4" text-anchor="end" font-size="10.5" fill="#64748b">2%</text><line x1="78" y1="172.8" x2="632" y2="172.8" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="176.8" text-anchor="end" font-size="10.5" fill="#64748b">4%</text><line x1="78" y1="133.1" x2="632" y2="133.1" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="137.1" text-anchor="end" font-size="10.5" fill="#64748b">6%</text><line x1="78" y1="93.5" x2="632" y2="93.5" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="97.5" text-anchor="end" font-size="10.5" fill="#64748b">8%</text><line x1="78" y1="53.9" x2="632" y2="53.9" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="57.9" text-anchor="end" font-size="10.5" fill="#64748b">10%</text><line x1="78" y1="252" x2="632" y2="252" stroke="#475569" stroke-width="1.4"/><line x1="78" y1="44" x2="78" y2="252" stroke="#475569" stroke-width="1.4"/><text x="355.0" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">リスク（年率標準偏差 σ）</text><text x="20" y="148.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 20 148.0)">期待リターン E[R]</text><path d="M 275.9,160.9 L 275.9,161.7 L 276.8,164.0 L 278.8,166.4 L 281.8,168.8 L 285.8,171.2 L 290.7,173.6 L 296.5,175.9 L 303.1,178.3 L 310.4,180.7 L 318.4,183.1 L 327.0,185.4 L 336.2,187.8 L 345.8,190.2 L 355.9,192.6 L 366.4,194.9 L 377.2,197.3 L 388.3,199.7 L 399.7,202.1 L 411.4,204.5 L 423.3,206.8 L 435.4,209.2 L 447.6,211.6 L 460.1,214.0 L 472.7,216.3" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/><path d="M 275.9,160.9 L 276.1,159.3 L 277.4,156.9 L 279.7,154.5 L 283.0,152.2 L 287.3,149.8 L 292.5,147.4 L 298.6,145.0 L 305.5,142.7 L 313.0,140.3 L 321.2,137.9 L 330.0,135.5 L 339.4,133.1 L 349.1,130.8 L 359.4,128.4 L 369.9,126.0 L 380.9,123.6 L 392.1,121.3 L 403.6,118.9 L 415.3,116.5 L 427.3,114.1 L 439.4,111.7 L 451.8,109.4 L 464.3,107.0 L 476.9,104.6 L 489.7,102.2 L 502.6,99.9 L 515.6,97.5 L 528.7,95.1 L 541.9,92.7 L 555.2,90.4 L 568.5,88.0 L 581.9,85.6 L 595.4,83.2 L 609.0,80.8" fill="none" stroke="#0f172a" stroke-width="2.8"/><line x1="78.0" y1="212.4" x2="572.6" y2="60.6" stroke="#0d9488" stroke-width="2.6"/><circle cx="463.8" cy="156.9" r="4" fill="#94a3b8"/><circle cx="523.2" cy="133.1" r="4" fill="#94a3b8"/><circle cx="394.6" cy="182.7" r="4" fill="#94a3b8"/><text x="473.7" y="170.8" font-size="10" fill="#64748b">個別銘柄（非効率な領域）</text><circle cx="78.0" cy="212.4" r="5.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="87.0" y="227.4" font-size="10.5" font-weight="700" fill="#0f766e">無リスク資産 Rf</text><circle cx="275.9" cy="160.9" r="5" fill="#0f172a" stroke="#fff" stroke-width="1.5"/><text x="284.9" y="156.9" font-size="10" font-weight="700" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="3">最小分散ポートフォリオ</text><circle cx="311.1" cy="140.9" r="7" fill="#d97706" stroke="#fff" stroke-width="2"/><line x1="311.1" y1="140.9" x2="311.1" y2="252" stroke="#d97706" stroke-width="1" stroke-dasharray="3,3"/><text x="301.1" y="122.9" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">接点＝市場ポートフォリオ M</text><text x="301.1" y="136.9" text-anchor="end" font-size="10" fill="#92400e">（均衡下で時価総額加重と一致）</text><text x="485.6" y="75.7" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f766e">資本市場線 (CML)</text><text x="602.3" y="113.3" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">効率的フロンティア</text><text x="612.2" y="238.1" text-anchor="end" font-size="9.5" fill="#64748b">※理論構造の説明用・実測値ではない</text></svg>
+      <figcaption>出典：Markowitz（1952）・Sharpe（1964）のCAPMモデルに基づく概念図。投資家の期待が同質・取引費用ゼロ・貸借自由という理論仮定のもとで、接点Mはすべてのリスク資産を時価総額比率で保有するポートフォリオに一致します。</figcaption>
+    </figure>
+
+    <h2>3. 他の加重方式との比較＋MSCI公式データ検証</h2>
+    <p>指数には時価総額加重以外にも複数の設計思想があります。どの方式も一長一短があり、「マクロ一貫性（全員が持てるか）」と「売買回転率（維持コスト）」の2軸で決定的な差が出ます。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>加重方式（代表例）</th><th class="num">マクロ一貫性</th><th class="num">売買回転率</th><th class="num">構造的な特徴・バイアス</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>浮動株時価総額加重（MSCI ACWI / S&amp;P 500 / TOPIX）</td><td class="num">◎ あり（全員保有可）</td><td class="num">極小（実測3.40%）</td><td class="num">大型・上昇銘柄の比率が膨らみやすい</td></tr>
+          <tr><td>均等加重（MSCI ACWI Equal Weighted）</td><td class="num">× なし</td><td class="num">高（実測36.77%）</td><td class="num">中小型・逆張り（リバランス）寄り</td></tr>
+          <tr><td>株価加重（日経平均 / NYダウ）</td><td class="num">× なし</td><td class="num">低〜中</td><td class="num">値がさ株（1株価格が高い株）に偏重</td></tr>
+          <tr><td>ファンダメンタル加重（売上・利益・純資産等）</td><td class="num">× なし</td><td class="num">中〜高</td><td class="num">バリュー寄り・指標選定の裁量あり</td></tr>
+          <tr><td>GDP加重（国の経済規模比率）</td><td class="num">× なし</td><td class="num">中</td><td class="num">新興国比率が高まり流動性制約が出やすい</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>抽象論だけでなく、<strong>MSCI公式データ（2026年11月30日基準・米ドル建てネットリターン）</strong>で、まったく同じ世界株式ユニバース（2,413〜2,414銘柄）を「時価総額加重」と「均等加重」で組んだ場合の差を横並び比較します。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指標（MSCI公式・USD NETR）</th><th class="num">MSCI ACWI（時価総額加重）</th><th class="num">MSCI ACWI Equal Weighted</th><th class="num">比較メモ</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>年間売買回転率（Turnover・直近12か月）</td><td class="num">3.40%</td><td class="num">36.77%</td><td class="num">均等加重は約10.81倍</td></tr>
+          <tr><td>構成銘柄数 / 平均時価総額</td><td class="num">2,413銘柄 / $41.81B</td><td class="num">2,414銘柄 / $40.33B</td><td class="num">ほぼ同じ母集団</td></tr>
+          <tr class="hl"><td>中央値時価総額（Median）</td><td class="num">$10.00B</td><td class="num">$41.63B</td><td class="num">ACWI平均は中央値の4.18倍</td></tr>
+          <tr><td>年率標準偏差（3年 / 5年 / 10年）</td><td class="num">11.32% / 14.88% / 14.78%</td><td class="num">11.85% / 14.62% / 14.83%</td><td class="num">値動きの大きさ自体は近い</td></tr>
+          <tr class="hl"><td>シャープレシオ（3年 / 5年 / 10年）</td><td class="num">1.10 / 0.46 / 0.67</td><td class="num">0.69 / 0.13 / 0.38</td><td class="num">直近10年は時価総額が+0.29</td></tr>
+          <tr><td>最大ドローダウン（2007/10/31–2009/03/09）</td><td class="num">58.38%</td><td class="num">60.64%</td><td class="num">危機時は両方とも大きく下落</td></tr>
+          <tr><td>暦年リターン（2023 / 2024 / 2025）</td><td class="num">+22.20% / +17.49% / +22.34%</td><td class="num">+8.88% / +5.38% / +23.35%</td><td class="num">2025年は均等加重が上回る</td></tr>
+          <tr><td>直近1年リターン（2026年12月18日時点）</td><td class="num">+7.89%</td><td class="num">+4.35%</td><td class="num">差 +3.54%pt</td></tr>
+          <tr><td>予想PER / PBR / 配当利回り（11/30）</td><td class="num">14.80倍 / 3.56倍 / 1.66%</td><td class="num">13.61倍 / 1.97倍 / 2.48%</td><td class="num">均等加重は低PBR・高配当寄り</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>注目すべきは2点あります。第1に、<strong>年間売買回転率が3.40%と36.77%で10.81倍もの差がある</strong>点です。均等加重は毎四半期、上がった株を売り下がった株を買い戻すため売買コストと税負担（課税口座・ファンド内配当税等とは別に売買時課税や取引費用）が構造的に膨らみます。第2に、<strong>2025年のように幅広い銘柄が買われた年は均等加重（+23.35%）が時価総額加重（+22.34%）を上回った</strong>という事実です。時価総額加重が「いかなる局面でも勝つ魔法」ではないことが実測値でも確認できます。</p>
+
+    <h2>4. 分散効果の数学──なぜ30銘柄ではなく2,413銘柄を持つのか</h2>
+    <p>各銘柄の年率標準偏差が <code>σ</code>、銘柄間の平均相関係数が <code>ρ</code>、均等に <code>N</code> 銘柄を組み合わせたとき、ポートフォリオ全体の分散は次の式で表せます。</p>
+    <div class="formula-box">
+      <code>σ_p² = (σ² / N) + ((N − 1) / N) × ρ × σ²</code><br>
+      第1項（<code>σ² / N</code>）は<strong>企業固有リスク（個別リスク）</strong>で、銘柄数 <code>N</code> を増やすほどゼロに近づきます。<br>
+      第2項（<code>ρ × σ²</code> に収束）は<strong>市場全体のリスク（システマティック・リスク）</strong>で、どれだけ銘柄数を増やしても消えません。
+    </div>
+    <figure class="svg-chart-box">
+      <p class="svg-title">銘柄数 N を増やしたときのリスク低減曲線（理論計算）</p>
+      <svg viewBox="0 0 680 302" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto;font-family:Inter,'Noto Sans JP',sans-serif;"><rect width="680" height="302" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="340" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">銘柄数 N とポートフォリオ標準偏差（各銘柄 σ=30%・均等加重の理論曲線）</text><rect x="78" y="216.6" width="554" height="31.4" fill="#e2e8f0" opacity="0.55"/><line x1="78.0" y1="46" x2="78.0" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="78.0" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">1</text><line x1="128.4" y1="46" x2="128.4" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="128.4" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">10</text><line x1="184.3" y1="46" x2="184.3" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="184.3" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">20</text><line x1="240.3" y1="46" x2="240.3" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="240.3" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">30</text><line x1="352.2" y1="46" x2="352.2" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="352.2" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">50</text><line x1="492.1" y1="46" x2="492.1" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="492.1" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">75</text><line x1="632.0" y1="46" x2="632.0" y2="248" stroke="#e2e8f0" stroke-width="1"/><text x="632.0" y="265" text-anchor="middle" font-size="10.5" fill="#64748b">100</text><line x1="78" y1="248.0" x2="632" y2="248.0" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="252.0" text-anchor="end" font-size="10.5" fill="#64748b">10%</text><line x1="78" y1="202.1" x2="632" y2="202.1" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="206.1" text-anchor="end" font-size="10.5" fill="#64748b">15%</text><line x1="78" y1="156.2" x2="632" y2="156.2" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="160.2" text-anchor="end" font-size="10.5" fill="#64748b">20%</text><line x1="78" y1="110.3" x2="632" y2="110.3" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="114.3" text-anchor="end" font-size="10.5" fill="#64748b">25%</text><line x1="78" y1="64.4" x2="632" y2="64.4" stroke="#e2e8f0" stroke-width="1"/><text x="70" y="68.4" text-anchor="end" font-size="10.5" fill="#64748b">30%</text><line x1="78" y1="248" x2="632" y2="248" stroke="#475569" stroke-width="1.4"/><line x1="78" y1="46" x2="78" y2="248" stroke="#475569" stroke-width="1.4"/><line x1="78" y1="216.6" x2="632" y2="216.6" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="5,4"/><line x1="78" y1="188.9" x2="632" y2="188.9" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="5,4"/><path d="M 78.0,64.4 L 83.6,117.7 L 89.2,138.7 L 94.8,150.0 L 100.4,157.1 L 106.0,162.0 L 117.2,168.3 L 128.4,172.3 L 139.6,174.9 L 156.3,177.6 L 184.3,180.4 L 212.3,182.1 L 240.3,183.2 L 296.2,184.6 L 352.2,185.5 L 436.1,186.3 L 520.1,186.8 L 632.0,187.2" fill="none" stroke="#0f172a" stroke-width="2.6"/><path d="M 78.0,64.4 L 83.6,126.5 L 89.2,151.6 L 94.8,165.6 L 100.4,174.5 L 106.0,180.8 L 117.2,188.9 L 128.4,194.1 L 139.6,197.6 L 156.3,201.2 L 184.3,204.9 L 212.3,207.1 L 240.3,208.7 L 296.2,210.6 L 352.2,211.8 L 436.1,212.9 L 520.1,213.6 L 632.0,214.2" fill="none" stroke="#0d9488" stroke-width="2.8"/><circle cx="78.0" cy="64.4" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><circle cx="128.4" cy="194.1" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><circle cx="240.3" cy="208.7" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><circle cx="632.0" cy="214.2" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><line x1="128.4" y1="198.1" x2="128.4" y2="227.8" stroke="#0d9488" stroke-width="1" stroke-dasharray="2,2"/><text x="132.4" y="230.6" font-size="10" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#e2e8f0" stroke-width="3">N=10: 15.9%</text><text x="246.3" y="230.6" font-size="10" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#e2e8f0" stroke-width="3">N=30: 14.3%</text><line x1="240.3" y1="212.7" x2="240.3" y2="227.8" stroke="#0d9488" stroke-width="1" stroke-dasharray="2,2"/><text x="626.0" y="204.2" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e">N=100: 13.7% → 下限13.4%</text><text x="624.0" y="180.9" text-anchor="end" font-size="10" font-weight="700" fill="#0f172a">相関 ρ=0.30（下限16.4%）</text><text x="624.0" y="230.6" text-anchor="end" font-size="10" fill="#475569">消せない市場リスク（システマティック・リスク）</text><text x="355.0" y="287" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">組入銘柄数 N（1〜100銘柄）</text><text x="20" y="147.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 20 147.0)">年率標準偏差（%）</text><rect x="442" y="54" width="180" height="44" rx="7" fill="#ffffff" stroke="#cbd5e1"/><line x1="454" y1="69" x2="478" y2="69" stroke="#0d9488" stroke-width="2.8"/><text x="485" y="73" font-size="10.5" fill="#0f172a">平均相関 ρ = 0.20</text><line x1="454" y1="86" x2="478" y2="86" stroke="#0f172a" stroke-width="2.6"/><text x="485" y="90" font-size="10.5" fill="#0f172a">平均相関 ρ = 0.30</text></svg>
+      <figcaption>算出式：σ_p = √(0.30²/N + ((N−1)/N)×ρ×0.30²)。ρ=0.20ならN=1で30.00%、N=10で15.87%（低減可能幅の85.2%解消）、N=30で14.28%（94.8%解消）、N=2,413で13.43%（漸近下限13.42%）となります。</figcaption>
+    </figure>
+    <p>「30銘柄で分散余地の約95%が消えるなら、2,413銘柄も持つ必要はないのでは？」という疑問は数学的に鋭い指摘です。これに対する実証的な答えが、<strong>Bessembinder（2018）のリターン歪度（スキューネス）研究</strong>です。同研究は米国上場株の長期データ（1926〜2016年）を調べ、<strong>市場全体の富創出の100%超を上位数％（1,092社・約4%）が生み出し、上位86社だけで全体の半分（$16兆）を占めた一方、残り約96%の合算は1か月米国財務省短期証券（T-Bills）並みにすぎなかった</strong>ことを示しました。分散（標準偏差）だけなら30〜50銘柄で足りますが、<strong>「次の一握りの大化け銘柄を取りこぼさない確率」を高めるには、市場全体を広く保有する設計</strong>が効いてきます（なおMSCI ACWI内でも平均時価総額$41.81Bが中央値$10.00Bの4.18倍と強く右に歪んでいます）。</p>
+
+    <h2>5. 手数料の複利効果──低コストが確実に効く理由</h2>
+    <p>将来のリターンは誰にも確定できませんが、<strong>信託報酬などの運用コストは相場が上がっても下がっても確実に差し引かれるマイナス</strong>です。eMAXIS Slim 全世界株式（オール・カントリー）の信託報酬は年率<strong>0.05775%（税抜0.0525%）以内</strong>（2026年7月25日使用開始の目論見書）、第8期（2025年4月26日〜2026年4月27日）の運用報告書で確認された<strong>総経費率（年率）は0.07%</strong>（信託報酬＋その他費用0.01%、売買委託手数料・有価証券取引税除く）です。</p>
+    <figure class="svg-chart-box">
+      <p class="svg-title">費用率0.07%と他水準の30年後比較（100万円一括・年率6.0%仮定）</p>
+      <svg viewBox="0 0 680 278" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto;font-family:Inter,'Noto Sans JP',sans-serif;"><rect width="680" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="340" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">手数料率の差による30年後の残高比較（仮定：元本100万円一括・年率6.0%複利）</text><text x="22" y="79" font-size="11.5" font-weight="700" fill="#0f172a">年0.07%（総経費率実績目安）</text><rect x="228" y="64" width="309.7" height="24" rx="4" fill="#0d9488"/><text x="545.7" y="80" font-size="11.5" font-weight="700" fill="#0f172a">563.1万円</text><text x="545.7" y="96" font-size="9.5" fill="#0f766e">基準</text><text x="22" y="129" font-size="11.5" font-weight="500" fill="#0f172a">年0.50%（低〜中コスト比較）</text><rect x="228" y="114" width="274.1" height="24" rx="4" fill="#334155"/><text x="510.1" y="130" font-size="11.5" font-weight="700" fill="#0f172a">498.4万円</text><text x="510.1" y="146" font-size="9.5" fill="#b45309">-64.7万円（-11.5%）</text><text x="22" y="179" font-size="11.5" font-weight="500" fill="#0f172a">年1.00%（一般的アクティブ例）</text><rect x="228" y="164" width="237.7" height="24" rx="4" fill="#64748b"/><text x="473.7" y="180" font-size="11.5" font-weight="700" fill="#0f172a">432.2万円</text><text x="473.7" y="196" font-size="9.5" fill="#b45309">-130.9万円（-23.2%）</text><text x="22" y="229" font-size="11.5" font-weight="500" fill="#0f172a">年1.50%（高コストアクティブ例）</text><rect x="228" y="214" width="206.0" height="24" rx="4" fill="#94a3b8"/><text x="442.0" y="230" font-size="11.5" font-weight="700" fill="#0f172a">374.5万円</text><text x="442.0" y="246" font-size="9.5" fill="#b45309">-188.5万円（-33.5%）</text><text x="340" y="264" text-anchor="middle" font-size="9.8" fill="#64748b">※計算式：100万円 × (1 + 0.06 − 費用率)^30。税金・相場変動・将来の運用成果は保証しない仮定試算。</text></svg>
+      <figcaption>算出式：FV = 1,000,000 × (1 + 0.06 − 費用率)^30。30年後は0.07%で563.1万円、0.50%で498.4万円（差−64.7万円）、1.00%で432.2万円（差−130.9万円）、1.50%で374.5万円（差−188.5万円）。</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>年率コスト仮定（想定粗リターン6.0%）</th><th class="num">100万円一括・30年後</th><th class="num">0.07%との差</th><th class="num">毎月3万円積立・30年後（元本1,080万円）</th><th class="num">0.07%との差</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>年0.07%（総経費率実績目安）</td><td class="num">5,630,788円</td><td class="num">基準</td><td class="num">28,868,842円</td><td class="num">基準</td></tr>
+          <tr><td>年0.50%（低〜中コスト比較）</td><td class="num">4,983,951円</td><td class="num">−646,837円（−11.5%）</td><td class="num">26,727,770円</td><td class="num">−2,141,072円（−7.4%）</td></tr>
+          <tr><td>年1.00%（一般的アクティブ例）</td><td class="num">4,321,942円</td><td class="num">−1,308,846円（−23.2%）</td><td class="num">24,461,277円</td><td class="num">−4,407,565円（−15.3%）</td></tr>
+          <tr><td>年1.50%（高コストアクティブ例）</td><td class="num">3,745,318円</td><td class="num">−1,885,470円（−33.5%）</td><td class="num">22,411,923円</td><td class="num">−6,456,919円（−22.4%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>※上記はいずれも「年率6.0%の一定リターン」を置いた教育目的の仮定計算です。実際の相場は大きく上下し、複利の計算結果は税金や為替変動を含みません。毎月積立は月次実効金利 <code>(1 + r)^(1/12) − 1</code> で算出しています。</p>
+
+    <h2>6. 実証データ：SPIVA Mid-Year 2026が示すアクティブ運用の勝率</h2>
+    <p>「Sharpeの算術」は現実市場でも表れています。S&amp;P Dow Jones Indices が存続バイアス（途中で償還・統合された不振ファンドの除外）を補正して公表する <strong>SPIVA Scorecard（2026年6月30日基準）</strong>では、期間が長くなるほどベンチマークを下回るアクティブファンドの割合が増えています。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>SPIVAカテゴリー（vs ベンチマーク）</th><th class="num">2026年上期</th><th class="num">5年</th><th class="num">10年</th><th class="num">15年</th><th class="num">20年</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>米国大型株ファンド（vs S&amp;P 500）</td><td class="num">67.18%</td><td class="num">89.32%</td><td class="num">83.33%</td><td class="num">90.49%</td><td class="num">92.61%</td></tr>
+          <tr><td>日本籍・大型日本株（vs S&amp;P/TOPIX 150）</td><td class="num">28%</td><td class="num">—</td><td class="num">82%</td><td class="num">76%</td><td class="num">—</td></tr>
+          <tr><td>日本籍・グローバル株式（円建て vs S&amp;P World）</td><td class="num">65%</td><td class="num">98〜99%</td><td class="num">98〜99%</td><td class="num">98〜99%</td><td class="num">—</td></tr>
+          <tr><td>日本籍・米国株式（円建て vs S&amp;P 500）</td><td class="num">59%</td><td class="num">—</td><td class="num">93%</td><td class="num">96%</td><td class="num">—</td></tr>
+          <tr><td>日本籍・新興国株式（円建て vs S&amp;P Emerging Plus）</td><td class="num">64%</td><td class="num">—</td><td class="num">100%</td><td class="num">100%</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>なお、<strong>短期ではアクティブが優勢な局面も現実に存在します</strong>（2026年上期の日本大型株はベンチマークを下回ったファンドが28%のみ、すなわち7割超が上回りました）。一方、日本籍全カテゴリーの15年存続率は<strong>46%</strong>にとどまり、長期で「勝ち続けるファンドを事前に選び当てる難しさ」が浮き彫りになっています。</p>
+
+    <h2>7. 理論の限界と反論──時価総額加重が「万能」ではない5つの理由</h2>
+    <p>健全な理解のためには、時価総額加重の弱点と学術上の批判もセットで押さえる必要があります。</p>
+    <ul>
+      <li><strong>Grossman–Stiglitz（1980）のパラドックス</strong>：もし市場が完全に効率的で情報探索に報いがなければ、誰も企業を調査しなくなります。インデックス運用は本質的に「アクティブ投資家が行う価格発見」にただ乗りする側面があり、両者は対立ではなく生態系として共存しています。</li>
+      <li><strong>Pedersen（2018）による「算術」の精密化</strong>：現実市場は静止しておらず、IPO・増資・自社株買い・指数入れ替えが続きます（Pedersenの計測で米株の市場構成回転率は年平均約7.6%）。そのため完全に取引ゼロの「真のパッシブ」は存在せず、インデックス側にも微小な売買が発生します。MSCI ACWIが「浮動株調整（FFR）」や年4回の見直し（2・5・8・11月）を行うのもこのためです。</li>
+      <li><strong>Roll（1977）の批判（観測不可能性）</strong>：CAPMが言う本来の「市場ポートフォリオ」には、上場株式だけでなく<strong>債券・不動産・未上場株・人的資本（将来の労働所得）</strong>まで含まれます。株式100%の指数であるオルカンは、その近似（プロキシ）にすぎません。</li>
+      <li><strong>モメンタム偏重・バブル期の集中リスク</strong>：時価総額が急拡大した国・業種ほど組み入れ比率が自動で上がる構造です。第1回で示した通り、2026年10月末時点で米国64.63%・情報技術31.18%を占めています。期待が剥落する局面では上位銘柄の下落が指数全体を大きく押し下げます。</li>
+      <li><strong>Fama–French（1993 / 2015）のマルチファクター批判</strong>：市場ベータ（市場全体の値動き）以外にも、<strong>規模（中小型）・バリュー（低PBR等）・収益性・投資</strong>などの要因が平均リターンの差を説明することが実証されています。時価総額加重はこれら追加のリスクプレミアムを狙う設計にはなっていません。</li>
+    </ul>
+
+    <h2>8. 第3回への橋渡し（今後の定点）</h2>
+    <div class="watch-box">
+      <p class="watch-lead">本稿は特定の投資信託や戦略を推奨するものではなく、仕組みの理解を目的とした整理です。</p>
+      <ul>
+        <li><strong>結論の整理</strong>：時価総額加重が標準である理由は「絶対リターンが常に最高だから」ではなく、<strong>マクロ一貫性・極小の回転率（3.40%）・右裾の勝者の自動捕捉・平均の算術</strong>を同時に満たす唯一の設計だからです。</li>
+        <li><strong>次回（第3回・2027年1月9日予定）</strong>：この理論を踏まえ、「ではオルカンを超える可能性がある手法は何か？」（レバレッジ・ファクター投資・集中投資・米国株集中との条件比較と、その代償・失敗パターン）をデータで検証します。</li>
+        <li><strong>実務で確認すべき一次資料</strong>：保有者・検討者は、運用報告書の「総経費率」および「1万口当たりの費用明細（売買委託手数料・有価証券取引税・保管費用を含む実質コスト）」を年1回確認し、目論見書の上限値との差を点検するのが基本です。</li>
+      </ul>
+    </div>
+
+    <section class="glossary-box" aria-label="用語のやさしい言い換え">
+      <h3>この記事の用語メモ（やさしい言い換え）</h3>
+      <p class="glossary-lead">記事に出てくる専門用語を、かんたんな言葉でまとめました。</p>
+      <ul>
+        <li><strong>PER（株価収益率）</strong>：今の株価が「1年間の予想利益」の何年分かを表す目安です。</li>
+        <li><strong>PBR（株価純資産倍率）</strong>：会社の解散価値（純資産）に対して株価が何倍かを見る目安です。</li>
+        <li><strong>自社株買い</strong>：会社が自分の株を市場から買い戻すこと。市場に出回る株が減り、1株の価値が上がりやすくなります。</li>
+      </ul>
+    </section>
+
+    <h2>9. 一次出典と算出式</h2>
+    <div class="sources">
+      <p><strong>基準日・算出式</strong>：基準日はMSCI公式統計・予想PER/PBR・回転率が2026年11月30日、直近1年リターンが2026年12月18日、SPIVAが2026年6月30日。分散曲線＝√(σ²/N + ((N−1)/N)×ρ×σ²)（σ=30%）。回転率比＝36.77%÷3.40%＝10.81倍。ACWI平均／中央値時価総額比＝$41.81B÷$10.00B＝4.18倍。手数料一括試算＝100万円×(1+0.06−c)^30、積立試算＝月3万円×((1+r_m)^360−1)/r_m（r_m=(1+0.06−c)^(1/12)−1）。過去データ・理論試算は将来の運用成果を示唆・保証しません。</p>
+      <ul>
+        <li>William F. Sharpe (1991)｜The Arithmetic of Active Management（Financial Analysts Journal 47(1):7–9）：<a href="https://web.stanford.edu/~wfsharpe/art/active/active.htm" target="_blank" rel="noopener">https://web.stanford.edu/~wfsharpe/art/active/active.htm</a></li>
+        <li>Grossman &amp; Stiglitz (1980)｜On the Impossibility of Informationally Efficient Markets（AER 70(3):393–408）：<a href="https://www.aeaweb.org/aer/top20/70.3.393-408.pdf" target="_blank" rel="noopener">https://www.aeaweb.org/aer/top20/70.3.393-408.pdf</a></li>
+        <li>Lasse Heje Pedersen (2018)｜Sharpening the Arithmetic of Active Management（FAJ 74(1):21–36）：<a href="https://research.cbs.dk/files/60084093/lasse_heje_pedersen_sharpening_the_arithmetic_of_active_management_publishersversion.pdf" target="_blank" rel="noopener">https://research.cbs.dk/files/60084093/lasse_heje_pedersen_sharpening_the_arithmetic_of_active_management_publishersversion.pdf</a></li>
+        <li>Fama &amp; French (1993 / 2015)｜Common risk factors / Five-factor asset pricing model：<a href="https://ideas.repec.org/a/eee/jfinec/v116y2015i1p1-22.html" target="_blank" rel="noopener">https://ideas.repec.org/a/eee/jfinec/v116y2015i1p1-22.html</a></li>
+        <li>Hendrik Bessembinder (2018)｜Do Stocks Outperform Treasury Bills?（ASU W. P. Carey PDF）：<a href="https://wpcarey.asu.edu/sites/g/files/litvpz246/files/2021-10/do-stocks-outperform-treasury-bills.pdf" target="_blank" rel="noopener">https://wpcarey.asu.edu/sites/g/files/litvpz246/files/2021-10/do-stocks-outperform-treasury-bills.pdf</a></li>
+        <li>MSCI公式｜MSCI ACWI Index（2026/11/30基準・回転率・リスク統計）：<a href="https://www.msci.com/indexes/index/892400/msci-acwi-index" target="_blank" rel="noopener">https://www.msci.com/indexes/index/892400/msci-acwi-index</a></li>
+        <li>MSCI公式｜MSCI ACWI Equal Weighted Index（2026/11/30基準）：<a href="https://www.msci.com/indexes/index/129859/msci-acwi-equal-weighted-index" target="_blank" rel="noopener">https://www.msci.com/indexes/index/129859/msci-acwi-equal-weighted-index</a></li>
+        <li>S&amp;P Dow Jones Indices｜SPIVA U.S. Mid-Year 2026（PDF）：<a href="https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf" target="_blank" rel="noopener">https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf</a></li>
+        <li>S&amp;P Dow Jones Indices｜SPIVA Japan Mid-Year 2026：<a href="https://www.spglobal.com/spdji/en/spiva/article/spiva-japan/" target="_blank" rel="noopener">https://www.spglobal.com/spdji/en/spiva/article/spiva-japan/</a></li>
+        <li>三菱UFJアセットマネジメント｜eMAXIS Slim 全世界株式 第8期運用報告書（2026/4/27・総経費率0.07%）：<a href="https://www.am.mufg.jp/pdf/zenunyou/253425/253425_20260427.pdf" target="_blank" rel="noopener">https://www.am.mufg.jp/pdf/zenunyou/253425/253425_20260427.pdf</a></li>
+        <li>三菱UFJアセットマネジメント｜交付目論見書（2026/7/25使用開始・信託報酬0.05775%以内）：<a href="https://www.am.mufg.jp/pdf/seimokuromi/253425/253425_20260725.pdf" target="_blank" rel="noopener">https://www.am.mufg.jp/pdf/seimokuromi/253425/253425_20260725.pdf</a></li>
+      </ul>
+    </div>
+
+    <div class="notice">※本記事は学術論文・指数提供会社公式データ・運用報告書に基づく客観的な事実および理論整理のみであり、特定銘柄・ファンドの売買推奨・投資助言は一切行いません。</div>
+
+    <section class="related-box" aria-label="あわせて読みたい比較記事">
+      <h3>あわせて読みたい一次決算比較・連載記事</h3>
+      <ul>
+        <li><a href="./orukan-acwi-deepdive-01-composition.html">【オルカン深掘り①】「全世界分散」の中身は米国64.6%・IT 31.2% →</a></li>
+        <li><a href="./weekly-market-2026-12-14.html">週次マーケット総括（主要指数・為替・金利の長期推移） →</a></li>
+      </ul>
+      <div class="related-cta">
+        <a class="x-follow-btn" href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">X（@AI_shigoto_labs）で新着データ比較を見る →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./index.html">トップへ戻る</a> ｜ <a href="./about.html">運営方針・免責事項</a>
+  </footer>
+</body>
+</html>
