@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027年お金の裏データ30秒診断｜預金の実質目減り＆新NISA比較｜しらたま</title>
-  <meta name="description" content="登録不要・完全無料。日銀金利1.5%・東京物価+3.1%の公式一次データから、あなたの普通預金の実質目減り額と2027年新NISAの非課税メリット・1年遅れの機会損失を30秒で自動試算。">
-  <meta property="og:title" content="2027年お金の裏データ30秒診断｜預金の実質目減り＆新NISA比較">
-  <meta property="og:description" content="普通預金に放置すると10年で実質いくら目減りする？新NISAの非課税メリットと1年遅れの差額を公式データで30秒試算（登録不要・無料）。">
+  <title>2027年 預金の実質目減り＆新NISA試算ツール｜しらたま（手取り・税金・NISAの一次データ帳）</title>
+  <meta name="description" content="登録不要・無料。日銀金利1.5%・3メガ銀普通預金0.60%・東京コア物価+3.1%の一次資料から、普通預金の実質目減り額と2027年新NISAの非課税差額・1年遅れの機会損失を試算。">
+  <meta property="og:title" content="2027年 預金の実質目減り＆新NISA試算ツール｜しらたま">
+  <meta property="og:description" content="普通預金に放置すると10年で実質いくら目減りするか、新NISAの非課税差額と1年遅れの差を公式一次データ前提で試算（登録不要・無料）。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kanemochi99.github.io/ai-kessan-lab/tool-money-check-2027.html">
   <meta property="og:image" content="https://kanemochi99.github.io/ai-kessan-lab/assets/header-shiratama.png">
@@ -365,11 +365,11 @@
     <div class="header-inner">
       <a class="brand" href="./index.html">
         <img class="brand-icon" src="./assets/icon-shiratama.png" alt="しらたま">
-        <div>しらたま<span>お金とNISAの裏データを図解</span></div>
+        <div>しらたま<span>手取り・税金・NISAの一次データ帳</span></div>
       </a>
       <nav aria-label="メインナビゲーション">
-        <a href="./tool-money-check-2027.html" class="active">無料診断ツール</a>
-        <a href="./index.html#articles">一次データ図鑑</a>
+        <a href="./tool-money-check-2027.html" class="active">預金・NISA試算ツール</a>
+        <a href="./index.html#articles">一次データアーカイブ</a>
         <a class="nav-x" href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">X @AI_shigoto_labs</a>
       </nav>
     </div>
@@ -377,9 +377,9 @@
 
   <main class="tool-main">
     <section class="tool-hero">
-      <span class="tool-badge">2027年版｜登録不要・完全無料・30秒診断</span>
-      <h1>金利1.5%×物価3.1%時代<br>あなたの預金「実質目減り額」＆新NISA診断</h1>
-      <p>銀行の普通預金金利（0.60%）が上がっても、東京コア物価（+3.1%）には追いつきません。スライダーを動かすだけで、<strong>現金放置の実質目減り額・個人向け国債との差・新NISAの非課税メリット・1年遅れの機会損失</strong>を公式データ前提で一発試算します。</p>
+      <span class="tool-badge">2027年版｜一次資料ベース・登録不要</span>
+      <h1>金利1.5%×物価+3.1%時代<br>普通預金「実質目減り」＆新NISA試算ツール</h1>
+      <p>3メガ銀の普通預金金利（2027年2月〜0.60%）が上がっても、東京コア物価（+3.1%）との差で購買力は毎年削られます。スライダーを動かすと、<strong>普通預金放置の実質目減り・個人向け国債との利息差・新NISAの非課税差額・開始1年遅れの差</strong>を公式一次データ前提で試算できます。</p>
       <div class="preset-row" aria-label="モデルケースを選ぶ">
         <button type="button" class="preset-btn" data-cash="200" data-monthly="5" data-years="20" data-rate="5">モデル① 預金200万・月5万積立</button>
         <button type="button" class="preset-btn is-active" data-cash="500" data-monthly="10" data-years="20" data-rate="5">モデル② 預金500万・月10万積立</button>
@@ -488,8 +488,8 @@
         </div>
 
         <div class="cta-stack">
-          <a id="xShareBtn" class="btn-x-share" href="#" target="_blank" rel="noopener">𝕏 この診断結果をXでシェア</a>
-          <a class="btn-x-follow" href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">しらたまをフォローして裏データを見る →</a>
+          <a id="xShareBtn" class="btn-x-share" href="#" target="_blank" rel="noopener">𝕏 試算結果をXにポスト</a>
+          <a class="btn-x-follow" href="https://x.com/AI_shigoto_labs" target="_blank" rel="noopener">Xで一次データ図解を見る（@AI_shigoto_labs）→</a>
         </div>
       </section>
     </div>
@@ -594,16 +594,16 @@
         let badge = "バランス堅実型";
         let title = "預金の置き場所とNISA継続で効率が伸びる状態";
         if (cashMan >= 1000 && monthlyMan <= 5) {
-          badge = "インフレ直撃・待機資金過多型";
-          title = "普通預金の目減りインパクトが特に大きい構成です";
+          badge = "待機資金比率が高い構成";
+          title = "普通預金のインフレ目減りが特に大きく効く状態";
         } else if (monthlyMan >= 15 && years >= 15) {
-          badge = "複利エンジン全開型";
-          title = "新NISA生涯上限1,800万円の非課税恩恵を最大活用";
+          badge = "非課税枠フル活用型";
+          title = "新NISA生涯上限1,800万円の非課税差額が最大化";
         } else if (years <= 10) {
           badge = "中期設計・安全資産重視型";
           title = "期間が短めのため、待機資金の金利差も効きやすい設計";
         }
-        document.getElementById("diagBadge").textContent = "診断タイプ：" + badge;
+        document.getElementById("diagBadge").textContent = "試算タイプ：" + badge;
         document.getElementById("diagTitle").textContent = title;
 
         document.getElementById("shiratamaComment").textContent =
@@ -612,13 +612,13 @@
           Math.round(jgbDiff10).toLocaleString("ja-JP") + "万円変わります。さらに新NISAは1年早く始めるだけで最終評価額が約" +
           fmtMan(delayDiff) + "変わる計算です。";
 
-        // X share intent URL
+        // X share intent URL (natural non-template voice)
         const shareText =
-          "しらたま（@AI_shigoto_labs）の2027年お金の裏データ診断をやってみた📊\n" +
+          "自分の預金額と積立額で試算してみた（@AI_shigoto_labs の一次データ試算ツール）。\n" +
           "・普通預金" + cashMan.toLocaleString("ja-JP") + "万円放置の10年実質目減り：▲" + fmtMan(realLoss10) + "\n" +
-          "・新NISA（月" + monthlyMan + "万×" + years + "年）の非課税メリット：+" + fmtMan(taxSaved) + "\n" +
-          "・迷って1年遅れた機会損失：▲" + fmtMan(delayDiff) + "\n\n" +
-          "登録不要・30秒で自分の金額を試算できる👇";
+          "・新NISA（月" + monthlyMan + "万×" + years + "年）の非課税差額：+" + fmtMan(taxSaved) + "\n" +
+          "・開始が1年遅れた場合の差額：▲" + fmtMan(delayDiff) + "\n\n" +
+          "数字で並べると結構重い。";
         const shareUrl = "https://kanemochi99.github.io/ai-kessan-lab/tool-money-check-2027.html";
         document.getElementById("xShareBtn").href =
           "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(shareUrl);
